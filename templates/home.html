@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center py-20">
+    <h1 class="text-6xl font-bold text-gray-900 mb-8">Find Honest Landlord Reviews</h1>
+    <p class="text-2xl text-gray-600 mb-12 max-w-2xl mx-auto">Real UK tenants sharing real experiences about landlords, repairs, deposits and more.</p>
+    
+    <div class="max-w-2xl mx-auto">
+        <form action="/search" class="flex bg-white shadow-xl rounded-xl p-1">
+            <input type="text" name="q" placeholder="e.g. John Smith Manchester or M1 1AA" 
+                   class="flex-1 px-6 py-4 text-lg border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-xl">
+            <button type="submit" class="bg-blue-600 text-white px-8 py-4 text-lg font-semibold rounded-xl hover:bg-blue-700 transition">
+                Search Landlords
+            </button>
+        </form>
+    </div>
+
+    <div class="mt-20 grid md:grid-cols-3 gap-8">
+        <div class="bg-white p-8 rounded-xl shadow-lg">
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">📊 Detailed Ratings</h3>
+            <p>Communication, repairs, cleanliness, deposits, respect</p>
+        </div>
+        <div class="bg-white p-8 rounded-xl shadow-lg">
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">📸 Evidence Upload</h3>
+            <p>Upload photos & documents to back up your experience</p>
+        </div>
+        <div class="bg-white p-8 rounded-xl shadow-lg">
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">⚖️ UK Legal Guides</h3>
+            <p>Your rights, deposit protection, how to complain</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

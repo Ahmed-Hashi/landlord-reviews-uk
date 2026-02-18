@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Search Results{% endblock %}
+{% block content %}
+<div class="mb-8">
+    <h1 class="text-4xl font-bold text-gray-900">Search Results</h1>
+    {% if query %}
+        <p class="text-xl text-gray-600 mt-2">Showing results for: <strong>"{{ query }}"</strong></p>
+    {% endif %}
+</div>
+
+{% if landlords %}
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for landlord in landlords %}
+        <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition p-6">
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">{{ landlord.full_name }}</h3>
+            <p class="text-lg text-gray-600 mb-2">{{ landlord.primary_city }}{% if landlord.primary_postcode %}, {{ landlord.primary_postcode }}{% endif %}</p>
+            {% if landlord.company_name %}
+                <p class="text-sm text-gray-500 mb-4">{{ landlord.company_name }}</p>
+            {% endif %}
+            <a href="/landlord/{{ landlord.slug }}" class="block w-full bg-blue-600 text-white text-center py-3 px-6 rounded-lg hover:bg-blue-700 transition font-semibold">
+                View Profile & Reviews
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center py-20">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">No landlords found</h2>
+        <p class="text-xl text-gray-600 mb-8">Try searching by name, city or postcode (e.g. "John Smith Manchester" or "M1 1AA")</p>
+        <a href="/" class="bg-blue-600 text-white px-8 py-4 text-lg rounded-lg hover:bg-blue-700">← Back to Home</a>
+    </div>
+{% endif %}
+{% endblock %}

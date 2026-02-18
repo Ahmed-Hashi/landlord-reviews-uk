@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}UK Landlord Reviews{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <nav class="bg-blue-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <a href="/" class="text-2xl font-bold">🏠 Landlord Reviews UK</a>
+                <div class="flex space-x-4">
+                    <a href="/search" class="hover:bg-blue-700 px-3 py-2 rounded">Search</a>
+                    {% if current_user.is_authenticated %}
+                        <a href="/reviews/new/1" class="hover:bg-blue-700 px-3 py-2 rounded">Leave Review</a>
+                        <a href="/logout" class="hover:bg-blue-700 px-3 py-2 rounded">Logout ({{current_user.email}})</a>
+                    {% else %}
+                        <a href="/login" class="hover:bg-blue-700 px-3 py-2 rounded">Login</a>
+                        <a href="/register" class="hover:bg-blue-700 px-3 py-2 rounded">Register</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-12">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="bg-green-100 border border-green-400 text-green-700 px-6 py-3 rounded mb-6">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8 mt-20">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2026 UK Landlord Reviews. Reviews are tenant opinions. Seek legal advice.</p>
+        </div>
+    </footer>
+</body>
+</html>
